@@ -1,0 +1,674 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #030405;
+  color: #f0f0f0;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Technical grid overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent 90%);
+}
+
+/* Subtle radial vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, transparent 0%, rgba(3,4,5,0.55) 100%);
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 10vw 8vw;
+}
+
+.left  { justify-content: flex-start; }
+.right { justify-content: flex-end; }
+.center {
+  justify-content: center;
+  text-align: center;
+}
+
+/* ----------------------------------
+   TOP NAV — minimal HUD bar
+---------------------------------- */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6vw;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(3,4,5,0.55);
+  backdrop-filter: blur(18px);
+}
+
+.logo {
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  color: rgba(255,255,255,0.8);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "DM Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 1.8px;
+  color: rgba(255,255,255,0.38);
+}
+
+.nav-status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #5ef2b8;
+  box-shadow: 0 0 12px #5ef2b8;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.nav-coords {
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.22);
+}
+
+/* ----------------------------------
+   SECTION NUMBER — technical marker
+---------------------------------- */
+.section-number {
+  position: absolute;
+  top: 12vh;
+  left: 8vw;
+  font-family: "DM Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 3.5px;
+  color: rgba(255,255,255,0.22);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-number::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgba(255,255,255,0.18);
+}
+
+.right .section-number {
+  left: auto;
+  right: 8vw;
+  flex-direction: row-reverse;
+}
+
+.right .section-number::before {
+  order: 2;
+}
+
+/* ----------------------------------
+   TYPOGRAPHY — larger, sharper
+---------------------------------- */
+h1 {
+  max-width: 980px;
+  font-size: clamp(4.2rem, 10vw, 9.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+  font-weight: 800;
+  margin-bottom: 32px;
+}
+
+h2 {
+  max-width: 900px;
+  font-size: clamp(3.1rem, 6.5vw, 6.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+  font-weight: 700;
+  margin-bottom: 26px;
+}
+
+.gradient {
+  background: linear-gradient(105deg, #ffffff 0%, #b8a9ff 40%, #4ec8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  max-width: 620px;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.48);
+  font-weight: 400;
+}
+
+/* ----------------------------------
+   HERO
+---------------------------------- */
+.hero-content {
+  max-width: 1050px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-top: 48px;
+  font-family: "DM Mono", monospace;
+}
+
+.hero-meta-item {
+  position: relative;
+  padding-left: 16px;
+  color: rgba(255,255,255,0.38);
+  font-size: 0.64rem;
+  letter-spacing: 1.8px;
+}
+
+.hero-meta-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translateY(-50%);
+  background: #8b7cff;
+}
+
+/* ----------------------------------
+   DATA SECTION — dense technical grid
+---------------------------------- */
+.data-section {
+  width: min(720px, 92vw);
+}
+
+.data-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.data-header span {
+  font-family: "DM Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.28);
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  margin-top: 36px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.data-cell {
+  padding: 26px 24px;
+  min-height: 118px;
+  background: #060708;
+  transition: background 0.25s ease;
+  position: relative;
+}
+
+.data-cell:hover {
+  background: #0a0c0f;
+}
+
+.data-cell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(to bottom, #8b7cff, transparent);
+  transition: height 0.3s ease;
+}
+
+.data-cell:hover::after {
+  height: 60%;
+}
+
+.data-cell-id {
+  display: block;
+  margin-bottom: 12px;
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 1.5px;
+  color: #7a70c9;
+}
+
+.data-cell-title {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.data-cell-text {
+  color: rgba(255,255,255,0.32);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+/* ----------------------------------
+   ARCHITECTURE — asymmetric + tags
+---------------------------------- */
+.arch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.arch-tag {
+  font-family: "DM Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 1.6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.45);
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.arch-tag:hover {
+  border-color: rgba(139,124,255,0.45);
+  color: rgba(255,255,255,0.75);
+}
+
+/* ----------------------------------
+   TRAINING — process list with numbers
+---------------------------------- */
+.train-list {
+  margin-top: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding-left: 28px;
+}
+
+.train-item {
+  position: relative;
+  padding: 18px 0 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.train-item:last-child {
+  border-bottom: none;
+}
+
+.train-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 26px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b7cff;
+  box-shadow: 0 0 0 3px rgba(139,124,255,0.15);
+}
+
+.train-num {
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 1.5px;
+  color: #7a70c9;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.train-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.train-desc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+}
+
+/* ----------------------------------
+   FINE-TUNING — split layout markers
+---------------------------------- */
+.ft-markers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+  margin-top: 44px;
+  max-width: 520px;
+}
+
+.ft-marker {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ft-marker-id {
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  color: #8b7cff;
+  min-width: 22px;
+  padding-top: 2px;
+}
+
+.ft-marker-text {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.4;
+}
+
+/* ----------------------------------
+   ALIGNMENT — compact matrix
+---------------------------------- */
+.align-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+  margin-top: 40px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.align-cell {
+  padding: 28px 24px;
+  background: #050607;
+  min-height: 110px;
+}
+
+.align-cell-label {
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.align-cell-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.align-cell-text {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.32);
+  line-height: 1.5;
+}
+
+/* ----------------------------------
+   EVALUATION — metric strip
+---------------------------------- */
+.eval-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 44px;
+}
+
+.eval-metric {
+  font-family: "DM Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 1.8px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.42);
+}
+
+/* ----------------------------------
+   DEPLOYMENT — system cards
+---------------------------------- */
+.deploy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.deploy-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.015);
+  position: relative;
+}
+
+.deploy-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid rgba(139,124,255,0.5);
+  border-left: 1px solid rgba(139,124,255,0.5);
+}
+
+.deploy-id {
+  font-family: "DM Mono", monospace;
+  font-size: 0.56rem;
+  letter-spacing: 1.5px;
+  color: #7a70c9;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.deploy-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.deploy-text {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.32);
+  line-height: 1.5;
+}
+
+/* ----------------------------------
+   FINAL
+---------------------------------- */
+.final {
+  min-height: 115vh;
+}
+
+.final h2 {
+  max-width: 1100px;
+  letter-spacing: -0.06em;
+}
+
+.final .description {
+  margin: 0 auto;
+  max-width: 580px;
+}
+
+.final-loop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 6px;
+  margin-top: 52px;
+}
+
+.loop-step {
+  font-family: "DM Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.02);
+}
+
+.loop-arrow {
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.18);
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+}
+
+/* ----------------------------------
+   SECTION DIVIDER LINE
+---------------------------------- */
+.section-line {
+  position: absolute;
+  left: 8vw;
+  right: 8vw;
+  bottom: 7vh;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent 80%);
+}
+
+.right .section-line {
+  background: linear-gradient(270deg, rgba(255,255,255,0.1), transparent 80%);
+}
+
+/* ----------------------------------
+   SCROLL INDICATOR
+---------------------------------- */
+.scroll-indicator {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 20;
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.22);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-indicator::before,
+.scroll-indicator::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+}
+
+/* ----------------------------------
+   MOBILE
+---------------------------------- */
+@media (max-width: 760px) {
+  nav {
+    padding: 16px 6vw;
+  }
+
+  .nav-coords {
+    display: none;
+  }
+
+  section {
+    padding: 26vw 7vw 14vw;
+  }
+
+  .section-number {
+    top: 11vh;
+    left: 7vw;
+  }
+
+  .right .section-number {
+    right: 7vw;
+  }
+
+  .hero-meta {
+    gap: 12px 24px;
+  }
+
+  .data-grid,
+  .align-matrix,
+  .deploy-grid,
+  .ft-markers {
+    grid-template-columns: 1fr;
+  }
+
+  .section-line {
+    left: 7vw;
+    right: 7vw;
+  }
+
+  .final-loop {
+    gap: 6px;
+  }
+
+  .loop-arrow {
+    display: none;
+  }
+}

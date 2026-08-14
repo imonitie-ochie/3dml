@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI / ML Engineering — 3D Experience</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(100, 70, 255, 0.08), transparent 35%),
+    #030305;
+  color: #fff;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8vw;
+  position: relative;
+}
+
+.section-left {
+  justify-content: flex-start;
+}
+
+.section-right {
+  justify-content: flex-end;
+}
+
+.section-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.card {
+  width: min(720px, 90vw);
+  padding: 48px;
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.09),
+      rgba(255,255,255,0.025)
+    );
+
+  border: 1px solid rgba(255,255,255,0.10);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 14px;
+  margin-bottom: 24px;
+
+  border-radius: 999px;
+
+  background: rgba(120, 90, 255, 0.12);
+  border: 1px solid rgba(140, 120, 255, 0.25);
+
+  color: #b9adff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #8b5cf6;
+
+  box-shadow: 0 0 12px #8b5cf6;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin-bottom: 22px;
+}
+
+p {
+  max-width: 650px;
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.68);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #a78bfa,
+    #38bdf8
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.feature {
+  padding: 16px;
+
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.07);
+
+  color: rgba(255,255,255,0.75);
+
+  font-size: 0.9rem;
+}
+
+.stats {
+  display: flex;
+  gap: 35px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.stat span {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.scroll {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  opacity: 0.45;
+
+  letter-spacing: 4px;
+  font-size: 0.68rem;
+
+  z-index: 10;
+}
+
+.index {
+  position: absolute;
+  top: 10%;
+  left: 8%;
+
+  color: rgba(255,255,255,0.25);
+
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 700px) {
+  section {
+    padding: 7vw;
+  }
+
+  .card {
+    padding: 30px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="scroll">SCROLL TO EXPLORE AI ↓</div>
+
+
+<!-- HERO -->
+<section class="section-left">
+
+  <div class="index">01 / AI SYSTEMS</div>
+
+  <div class="card">
+
+    <div class="badge">
+      MACHINE INTELLIGENCE
+    </div>
+
+    <h1>
+      BUILDING
+      <span class="gradient-text">
+        INTELLIGENCE
+      </span>
+    </h1>
+
+    <p>
+      Explore the lifecycle of modern AI development —
+      from raw data and model architecture to training,
+      fine-tuning, evaluation and production deployment.
+    </p>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>DATA</strong>
+        <span>Foundation</span>
+      </div>
+
+      <div class="stat">
+        <strong>MODEL</strong>
+        <span>Intelligence</span>
+      </div>
+
+      <div class="stat">
+        <strong>DEPLOY</strong>
+        <span>Production</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DATA -->
+<section class="section-right">
+
+  <div class="index">02 / DATA ENGINEERING</div>
+
+  <div class="card">
+
+    <div class="badge">
+      DATA PIPELINES
+    </div>
+
+    <h2>
+      Intelligence
+      <span class="gradient-text">
+        Starts With Data
+      </span>
+    </h2>
+
+    <p>
+      Machine learning begins long before the model is trained.
+      Large-scale datasets must be collected, cleaned,
+      transformed and engineered into useful representations.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        Data Collection
+      </div>
+
+      <div class="feature">
+        Cleaning & Preprocessing
+      </div>
+
+      <div class="feature">
+        Feature Engineering
+      </div>
+
+      <div class="feature">
+        Dataset Validation
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MODEL DEVELOPMENT -->
+<section class="section-left">
+
+  <div class="index">03 / MODEL DEVELOPMENT</div>
+
+  <div class="card">
+
+    <div class="badge">
+      MODEL ARCHITECTURE
+    </div>
+
+    <h2>
+      Designing
+      <span class="gradient-text">
+        The Brain
+      </span>
+    </h2>
+
+    <p>
+      Different problems require different architectures.
+      Neural networks, transformers, CNNs, RNNs and
+      specialized architectures can be designed around
+      the structure of the problem.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        Transformers
+      </div>
+
+      <div class="feature">
+        CNN / Vision
+      </div>
+
+      <div class="feature">
+        LSTM / Sequence Models
+      </div>
+
+      <div class="feature">
+        Multimodal AI
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TRAINING -->
+<section class="section-right">
+
+  <div class="index">04 / TRAINING</div>
+
+  <div class="card">
+
+    <div class="badge">
+      MODEL TRAINING
+    </div>
+
+    <h2>
+      Teaching
+      <span class="gradient-text">
+        Machines
+      </span>
+    </h2>
+
+    <p>
+      Training transforms parameters into learned intelligence.
+      Millions or billions of examples can be processed while
+      optimization algorithms continuously adjust the model
+      to minimize its objective.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        Gradient Descent
+      </div>
+
+      <div class="feature">
+        Loss Functions
+      </div>
+
+      <div class="feature">
+        GPU Acceleration
+      </div>
+
+      <div class="feature">
+        Distributed Training
+      </div>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>01</strong>
+        <span>Forward Pass</span>
+      </div>
+
+      <div class="stat">
+        <strong>02</strong>
+        <span>Loss</span>
+      </div>
+
+      <div class="stat">
+        <strong>03</strong>
+        <span>Backpropagation</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINE TUNING -->
+<section class="section-left">
+
+  <div class="index">05 / FINE-TUNING</div>
+
+  <div class="card">
+
+    <div class="badge">
+      MODEL SPECIALIZATION
+    </div>
+
+    <h2>
+      From General
+      <span class="gradient-text">
+        To Specialized
+      </span>
+    </h2>
+
+    <p>
+      Foundation models already contain broad capabilities.
+      Fine-tuning adapts those capabilities to specific domains,
+      tasks and behaviors using carefully curated datasets.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        Supervised Fine-Tuning
+      </div>
+
+      <div class="feature">
+        Instruction Tuning
+      </div>
+
+      <div class="feature">
+        Parameter-Efficient Training
+      </div>
+
+      <div class="feature">
+        Domain Adaptation
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- RLHF -->
+<section class="section-right">
+
+  <div class="index">06 / ALIGNMENT</div>
+
+  <div class="card">
+
+    <div class="badge">
+      HUMAN + AI
+    </div>
+
+    <h2>
+      Aligning
+      <span class="gradient-text">
+        Behavior
+      </span>
+    </h2>
+
+    <p>
+      Powerful models also need to behave appropriately.
+      Alignment techniques use human feedback, preference
+      datasets and reward signals to improve how models
+      respond to real-world instructions.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        Human Feedback
+      </div>
+
+      <div class="feature">
+        Preference Data
+      </div>
+
+      <div class="feature">
+        Reward Modeling
+      </div>
+
+      <div class="feature">
+        Behavioral Evaluation
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- EVALUATION -->
+<section class="section-left">
+
+  <div class="index">07 / EVALUATION</div>
+
+  <div class="card">
+
+    <div class="badge">
+      MEASURING INTELLIGENCE
+    </div>
+
+    <h2>
+      Does The
+      <span class="gradient-text">
+        Model Actually Work?
+      </span>
+    </h2>
+
+    <p>
+      Training accuracy is only one piece of the puzzle.
+      Production AI systems require rigorous evaluation across
+      accuracy, robustness, latency, cost and safety.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        Accuracy
+      </div>
+
+      <div class="feature">
+        Precision / Recall
+      </div>
+
+      <div class="feature">
+        Robustness
+      </div>
+
+      <div class="feature">
+        Latency & Cost
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DEPLOYMENT -->
+<section class="section-right">
+
+  <div class="index">08 / DEPLOYMENT</div>
+
+  <div class="card">
+
+    <div class="badge">
+      PRODUCTION AI
+    </div>
+
+    <h2>
+      From
+      <span class="gradient-text">
+        Model → Product
+      </span>
+    </h2>
+
+    <p>
+      A trained model is only useful when people can actually
+      use it. Production AI combines APIs, inference systems,
+      vector databases, monitoring and scalable infrastructure
+      into complete intelligent applications.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        Model APIs
+      </div>
+
+      <div class="feature">
+        Vector Databases
+      </div>
+
+      <div class="feature">
+        RAG Systems
+      </div>
+
+      <div class="feature">
+        Monitoring & Observability
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL -->
+<section class="section-center">
+
+  <div class="card">
+
+    <div class="badge">
+      THE AI ENGINEERING LOOP
+    </div>
+
+    <h2>
+      Data.
+      <span class="gradient-text">
+        Learn.
+      </span>
+      Adapt.
+      Deploy.
+    </h2>
+
+    <p>
+      Modern AI development is not simply about training a model.
+      It is the continuous process of collecting better data,
+      improving architectures, fine-tuning behavior, evaluating
+      results and deploying intelligence into real systems.
+    </p>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>DATA</strong>
+        <span>Understand</span>
+      </div>
+
+      <div class="stat">
+        <strong>TRAIN</strong>
+        <span>Learn</span>
+      </div>
+
+      <div class="stat">
+        <strong>FINE-TUNE</strong>
+        <span>Specialize</span>
+      </div>
+
+      <div class="stat">
+        <strong>DEPLOY</strong>
+        <span>Impact</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<script type="module">
+
+import * as THREE from
+'https://unpkg.com/three@0.167.1/build/three.module.js';
+
+
+/* --------------------------------
+   SCENE
+-------------------------------- */
+
+const canvas = document.querySelector("#bg");
+
+const scene = new THREE.Scene();
+
+scene.fog = new THREE.FogExp2(
+  0x030305,
+  0.035
+);
+
+
+/* --------------------------------
+   CAMERA
+-------------------------------- */
+
+const camera =
+new THREE.PerspectiveCamera(
+  70,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+
+camera.position.z = 7;
+
+
+/* --------------------------------
+   RENDERER
+-------------------------------- */
+
+const renderer =
+new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: true
+});
+
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+);
+
+
+/* --------------------------------
+   LIGHTING
+-------------------------------- */
+
+const purpleLight =
+new THREE.PointLight(
+  0x7c3aed,
+  80,
+  30
+);
+
+purpleLight.position.set(
+  4,
+  5,
+  5
+);
+
+
+const blueLight =
+new THREE.PointLight(
+  0x0ea5e9,
+  70,
+  30
+);
+
+blueLight.position.set(
+  -5,
+  -3,
+  4
+);
+
+
+scene.add(
+  purpleLight,
+  blueLight
+);
+
+
+/* --------------------------------
+   AI CORE
+-------------------------------- */
+
+const coreGeometry =
+new THREE.IcosahedronGeometry(
+  1.6,
+  5
+);
+
+const coreMaterial =
+new THREE.MeshPhysicalMaterial({
+
+  color: 0xffffff,
+
+  metalness: 0.9,
+
+  roughness: 0.12,
+
+  transmission: 0.15,
+
+  clearcoat: 1,
+
+  emissive:
+    new THREE.Color(0x5b21b6),
+
+  emissiveIntensity: 2.1
+});
+
+
+const core =
+new THREE.Mesh(
+  coreGeometry,
+  coreMaterial
+);
+
+scene.add(core);
+
+
+/* --------------------------------
+   INNER CORE
+-------------------------------- */
+
+const innerGeometry =
+new THREE.IcosahedronGeometry(
+  1.15,
+  4
+);
+
+const innerMaterial =
+new THREE.MeshBasicMaterial({
+  color: 0x22d3ee,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.3
+});
+
+
+const innerCore =
+new THREE.Mesh(
+  innerGeometry,
+  innerMaterial
+);
+
+scene.add(innerCore);
+
+
+/* --------------------------------
+   NEURAL NETWORK RINGS
+-------------------------------- */
+
+const ringGeometry =
+new THREE.TorusGeometry(
+  2.25,
+  0.018,
+  16,
+  150
+);
+
+
+const ringMaterial =
+new THREE.MeshBasicMaterial({
+  color: 0x8b5cf6,
+  transparent: true,
+  opacity: 0.45
+});
+
+
+const ring1 =
+new THREE.Mesh(
+  ringGeometry,
+  ringMaterial
+);
+
+const ring2 =
+new THREE.Mesh(
+  ringGeometry,
+  ringMaterial
+);
+
+const ring3 =
+new THREE.Mesh(
+  ringGeometry,
+  ringMaterial
+);
+
+
+ring1.rotation.x = Math.PI / 2;
+
+ring2.rotation.y = Math.PI / 2;
+
+ring3.rotation.z = Math.PI / 4;
+
+
+scene.add(
+  ring1,
+  ring2,
+  ring3
+);
+
+
+/* --------------------------------
+   PARTICLE FIELD
+-------------------------------- */
+
+const count = 5000;
+
+const positions =
+new Float32Array(
+  count * 3
+);
+
+const scales =
+new Float32Array(
+  count
+);
+
+
+for(let i = 0; i < count; i++){
+
+  const radius =
+    25 + Math.random() * 70;
+
+  const theta =
+    Math.random() * Math.PI * 2;
+
+  const phi =
+    Math.acos(
+      2 * Math.random() - 1
+    );
+
+  positions[i * 3] =
+    radius *
+    Math.sin(phi) *
+    Math.cos(theta);
+
+  positions[i * 3 + 1] =
+    radius *
+    Math.sin(phi) *
+    Math.sin(theta);
+
+  positions[i * 3 + 2] =
+    radius *
+    Math.cos(phi);
+
+  scales[i] =
+    Math.random();
+}
+
+
+const stars =
+new THREE.BufferGeometry();
+
+stars.setAttribute(
+  "position",
+  new THREE.BufferAttribute(
+    positions,
+    3
+  )
+);
+
+
+const starMaterial =
+new THREE.PointsMaterial({
+
+  size: 0.045,
+
+  color: 0xffffff,
+
+  transparent: true,
+
+  opacity: 0.7,
+
+  depthWrite: false
+});
+
+
+const starField =
+new THREE.Points(
+  stars,
+  starMaterial
+);
+
+scene.add(starField);
+
+
+/* --------------------------------
+   DATA STREAM PARTICLES
+-------------------------------- */
+
+const streamGeometry =
+new THREE.BufferGeometry();
+
+const streamCount = 900;
+
+const streamPositions =
+new Float32Array(
+  streamCount * 3
+);
+
+for(let i = 0; i < streamCount; i++){
+
+  streamPositions[i * 3] =
+    (Math.random() - 0.5) * 15;
+
+  streamPositions[i * 3 + 1] =
+    (Math.random() - 0.5) * 15;
+
+  streamPositions[i * 3 + 2] =
+    (Math.random() - 0.5) * 15;
+
+}
+
+
+streamGeometry.setAttribute(
+  "position",
+  new THREE.BufferAttribute(
+    streamPositions,
+    3
+  )
+);
+
+
+const streamMaterial =
+new THREE.PointsMaterial({
+
+  size: 0.08,
+
+  color: 0x38bdf8,
+
+  transparent: true,
+
+  opacity: 0.55,
+
+  depthWrite: false
+
+});
+
+
+const streams =
+new THREE.Points(
+  streamGeometry,
+  streamMaterial
+);
+
+scene.add(streams);
+
+
+/* --------------------------------
+   SCROLL
+-------------------------------- */
+
+let scrollTarget = 0;
+
+let currentScroll = 0;
+
+
+window.addEventListener(
+  "scroll",
+  () => {
+
+    const max =
+      document.body.scrollHeight -
+      window.innerHeight;
+
+    scrollTarget =
+      max > 0
+        ? window.scrollY / max
+        : 0;
+
+  }
+);
+
+
+/* --------------------------------
+   ANIMATION
+-------------------------------- */
+
+function animate(){
+
+  requestAnimationFrame(
+    animate
+  );
+
+
+  const time =
+    performance.now() * 0.001;
+
+
+  currentScroll +=
+    (scrollTarget - currentScroll)
+    * 0.08;
+
+
+  /* AI CORE */
+
+  core.rotation.x =
+    time * 0.25 +
+    currentScroll * Math.PI * 3;
+
+  core.rotation.y =
+    time * 0.4 +
+    currentScroll * Math.PI * 5;
+
+  core.rotation.z =
+    time * 0.15;
+
+
+  /* INNER NETWORK */
+
+  innerCore.rotation.x =
+    -time * 0.3;
+
+  innerCore.rotation.y =
+    time * 0.45;
+
+
+  /* RINGS */
+
+  ring1.rotation.z =
+    time * 0.25 +
+    currentScroll * 3;
+
+  ring2.rotation.x =
+    time * 0.18 +
+    currentScroll * 4;
+
+  ring3.rotation.y =
+    time * 0.22 +
+    currentScroll * 2;
+
+
+  /* CORE POSITION */
+
+  core.position.y =
+    Math.sin(time * 0.7) * 0.2;
+
+  core.position.z =
+    currentScroll * 3;
+
+
+  innerCore.position.copy(
+    core.position
+  );
+
+
+  ring1.position.copy(
+    core.position
+  );
+
+  ring2.position.copy(
+    core.position
+  );
+
+  ring3.position.copy(
+    core.position
+  );
+
+
+  /* CAMERA */
+
+  camera.position.z =
+    7 -
+    currentScroll * 2.5;
+
+  camera.position.y =
+    Math.sin(
+      currentScroll * Math.PI
+    ) * 1.2;
+
+  camera.position.x =
+    Math.sin(
+      currentScroll * Math.PI * 2
+    ) * 1.2;
+
+
+  camera.lookAt(
+    core.position
+  );
+
+
+  /* PARTICLES */
+
+  starField.rotation.y =
+    time * 0.015 +
+    currentScroll * 1.2;
+
+  starField.rotation.x =
+    time * 0.008;
+
+
+  streams.rotation.y =
+    -time * 0.08;
+
+  streams.rotation.z =
+    currentScroll * 2;
+
+
+  /* LIGHT MOVEMENT */
+
+  purpleLight.position.x =
+    Math.sin(time) * 5;
+
+  purpleLight.position.y =
+    Math.cos(time) * 5;
+
+  blueLight.position.x =
+    Math.cos(time * 0.7) * 6;
+
+  blueLight.position.z =
+    Math.sin(time * 0.8) * 5;
+
+
+  renderer.render(
+    scene,
+    camera
+  );
+
+}
+
+
+animate();
+
+
+/* --------------------------------
+   RESIZE
+-------------------------------- */
+
+window.addEventListener(
+  "resize",
+  () => {
+
+    camera.aspect =
+      window.innerWidth /
+      window.innerHeight;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+      window.innerWidth,
+      window.innerHeight
+    );
+
+  }
+);
+
+</script>
+
+</body>
+</html>
